@@ -1,0 +1,23 @@
+{% load static  %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ kitap.title }}</title>
+    <link rel="stylesheet" href="{% static 'css/detail.css' %}">
+</head>
+<body>
+
+    <div class="detail-container">
+        <h1>{{ kitap.title }}</h1>
+        <img src="{{ kitap.image.url }}" alt="{{ kitap.title }}">
+        <div class="price">Price: {{ kitap.price }}</div>
+        <div class="author">Автор книги: {{ kitap.authors }}</div>
+        <p class="desc">{{ kitap.desc }}</p>
+        <a href="{% url 'home' %}" class="back-btn">⬅ Назад</a>
+    </div>
+
+    <script src="{% static 'js/detail.js' %}"></script>
+</body>
+</html>

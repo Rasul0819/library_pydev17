@@ -1,0 +1,26 @@
+{% load static  %}
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body>
+    <form method="post">
+        {% csrf_token %}
+        <input type="search" name="izlew" placeholder="kitap izlew...">
+        <input type="submit" value="Search">
+    </form>
+    <h1>this is homepage</h1>
+
+    <div class="kitap-container">
+        {% for kitap in kitaplar %}
+            <div class="kitap-card">
+                <a href="{% url 'dawlet' kitap.id %}">{{ kitap.title }}</a>
+                <img src="{{ kitap.image.url }}" alt="{{ kitap.title }}">
+            </div>
+        {% endfor %}
+    </div>
+
+    <script src="{% static 'js/script.js' %}"></script>
+</body>
